@@ -1,14 +1,15 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { motion } from "motion/react";
 import {
   Accordion,
   AccordionItem,
   AccordionContent,
 } from "@/components/ui/accordion";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, MessageCircleQuestion } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ShiningBadge } from "@/components/shining-badge";
 
 const faqs = [
   {
@@ -57,55 +58,73 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative w-full min-h-screen border-b bg-linear-to-b from-white via-[#f8fbff] to-white"
+      className="relative w-full py-24 lg:py-32 bg-slate-50 overflow-hidden"
     >
-      <div className="flex min-h-screen max-w-full flex-col justify-center px-4 py-12 md:py-16 md:px-10 lg:px-40">
+      <div className="absolute top-10 left-10 w-72 h-72 bg-blue-200/40 rounded-full blur-3xl opacity-50" />
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-indigo-200/40 rounded-full blur-3xl opacity-50" />
+
+      <div className="container max-w-4xl mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="mb-10 text-center">
-          <Badge className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
-            FAQ
-          </Badge>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl lg:text-4xl">
-            Your questions, answered.
+
+        <motion.div
+          className="mb-16 text-center flex flex-col items-center gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <ShiningBadge
+            primaryText="FAQ"
+            icon={<MessageCircleQuestion className="w-4 h-4" />}
+            className="mb-16 text-center flex flex-col items-center gap-4"
+          />
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+            Got questions?{" "}
+            <span className="text-primary">We&apos;ve got answers.</span>
           </h2>
-          <p className="mt-2 text-sm text-slate-600 md:text-base">
+          <p className="max-w-xl text-base text-slate-600 md:text-lg font-medium">
             Everything you need to know before you start your first 4-week
             sprint.
           </p>
-        </div>
+        </motion.div>
 
         {/* FAQ accordion */}
-        <div className="w-full max-w-5xl mx-auto">
-          <Accordion type="single" collapsible className="w-full space-y-3">
+        <motion.div
+          className="w-full"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <Accordion type="single" collapsible className="w-full space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={faq.question}
                 value={`item-${index}`}
-                className="border-none"
+                className="border-none bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden"
               >
                 <AccordionPrimitive.Header className="flex">
                   <AccordionPrimitive.Trigger
                     className={cn(
-                      "group flex flex-1 items-center justify-between gap-4 rounded-xl px-5 py-4 text-left transition-all hover:bg-slate-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20",
-                      "data-[state=open]:bg-slate-50/50"
+                      "group flex flex-1 items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20",
                     )}
                   >
-                    <span className="text-sm font-semibold text-slate-900 md:text-base">
+                    <span className="text-base font-bold text-slate-800 md:text-lg">
                       {faq.question}
                     </span>
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-all group-hover:bg-primary/20 group-data-[state=open]:bg-primary/20">
-                      <Plus className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:hidden" />
-                      <Minus className="h-4 w-4 transition-transform duration-200 hidden group-data-[state=open]:block" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all group-hover:bg-primary/10 group-hover:text-primary group-data-[state=open]:bg-primary group-data-[state=open]:text-white">
+                      <Plus className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-90 group-data-[state=open]:hidden" />
+                      <Minus className="h-4 w-4 transition-transform duration-300 hidden group-data-[state=open]:block" />
                     </div>
                   </AccordionPrimitive.Trigger>
                 </AccordionPrimitive.Header>
-                <AccordionContent className="px-5 pb-4 text-sm leading-relaxed text-slate-600 md:text-base">
+                <AccordionContent className="px-6 pb-6 pt-0 text-base leading-relaxed text-slate-600 font-medium">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

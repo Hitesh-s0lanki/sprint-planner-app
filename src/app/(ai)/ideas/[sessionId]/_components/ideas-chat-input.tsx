@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Send, Lightbulb, MessageCircle, Target } from "lucide-react";
+import { Plus, X, CornerDownLeft, Lightbulb, MessageCircle, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Spinner } from "@/components/ui/spinner";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 
 interface IdeasChatInputProps {
   onSend: (text: string) => void;
@@ -19,54 +21,7 @@ export function IdeasChatInput({
 }: IdeasChatInputProps) {
   const [value, setValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  const adjustTextareaHeight = (textarea: HTMLTextAreaElement) => {
-    textarea.style.height = "auto";
-    const lineHeight = 22;
-    const maxLines = 5;
-    textarea.style.height = `${Math.min(
-      textarea.scrollHeight,
-      lineHeight * maxLines
-    )}px`;
-  };
-
-  const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setValue(e.target.value);
-
-    const textarea = textareaRef.current;
-    if (textarea) {
-      adjustTextareaHeight(textarea);
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
-  };
-
-  const handleSend = () => {
-    const trimmed = value.trim();
-    if (trimmed && !isLoading) {
-      onSend(trimmed);
-      setValue("");
-
-      if (textareaRef.current) {
-        textareaRef.current.style.height = "auto";
-        // Refocus after sending
-        setTimeout(() => {
-          textareaRef.current?.focus();
-        }, 0);
-      }
-    }
-  };
-
-  useEffect(() => {
-    if (!value && textareaRef.current) {
-      textareaRef.current.style.height = "auto";
-    }
-  }, [value]);
+  const canSend = value.trim().length > 0 && !isLoading;
 
   // Auto-focus textarea on mount
   useEffect(() => {
@@ -93,70 +48,99 @@ export function IdeasChatInput({
     }
   }, [isLoading]);
 
-  const disabled = !value.trim() || isLoading;
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!canSend) return;
+    onSend(value.trim());
+    setValue("");
+  };
 
   const handleQuickAction = (message: string) => {
     setValue(message);
-    // Focus and adjust height after state update
     setTimeout(() => {
       const textarea = textareaRef.current;
       if (textarea) {
         textarea.focus();
-        adjustTextareaHeight(textarea);
       }
     }, 0);
   };
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-10 p-4 sm:p-6  backdrop-blur-md border-t border-slate-200/50">
+    <div className="absolute bottom-0 left-0 right-0 z-10  backdrop-blur-md p-4 sm:p-6">
       {/* Suggested Messages Quick Actions Buttons */}
       {!value.trim() && (
-        <div className="mx-auto max-w-3xl mb-3">
+        <div className="mx-auto mb-3 max-w-3xl">
           <QuickActionSuggestions onAction={handleQuickAction} />
         </div>
       )}
 
-      {/* INPUT WRAPPER */}
-      <div className="relative mx-auto flex max-w-3xl items-center">
-        <Textarea
-          ref={textareaRef}
-          value={value}
-          onChange={handleInput}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          disabled={isLoading}
-          rows={1}
-          autoFocus
-          className="
-            w-full resize-none bg-white/90 backdrop-blur-sm
-            border border-slate-300/60
-            rounded-2xl px-4 pr-14 py-3
-            text-sm leading-relaxed
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900
-            scrollbar-none shadow-sm
-          "
-        />
-
-        {/* SEND BUTTON OVERLAY */}
-        <Button
-          type="button"
-          size="icon"
-          onClick={handleSend}
-          disabled={disabled}
-          className="
-            absolute right-3 bottom-3
-            h-9 w-9 rounded-full shadow-sm
-          "
+      <div className="mx-auto max-w-3xl">
+        <form
+          onSubmit={handleSubmit}
+          action="#"
+          className="rounded-2xl border-2 border-slate-300 bg-background shadow-sm"
         >
-          <Send className="h-4 w-4" />
-        </Button>
-      </div>
+          <div className="px-4 pt-3">
+            <Textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => setValue(e.currentTarget.value)}
+              disabled={isLoading}
+              placeholder={placeholder}
+              className={cn(
+                "h-[72px] overflow-y-auto resize-none border-0 bg-transparent shadow-none",
+                "focus-visible:ring-0 focus-visible:ring-offset-0",
+                "text-base leading-6",
+                "placeholder:text-muted-foreground disabled:opacity-50"
+              )}
+              onKeyDown={(e) => {
+                if ((e.nativeEvent as { isComposing?: boolean })?.isComposing)
+                  return;
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  (
+                    e.currentTarget.form as HTMLFormElement | null
+                  )?.requestSubmit();
+                }
+              }}
+            />
+          </div>
 
-      {/* KEYBOARD HINT */}
-      <p className="mt-2 text-center text-[11px] text-slate-500">
-        Press <span className="font-medium">Enter</span> to send •{" "}
-        <span className="font-medium">Shift+Enter</span> for a new line
-      </p>
+          <div className="flex items-center justify-between px-3 pb-3 pt-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-9 rounded-md hover:bg-muted"
+              aria-label="Add attachment"
+            >
+              <Plus className="size-4" />
+            </Button>
+
+            <Button
+              type="submit"
+              disabled={!canSend}
+              size="icon"
+              className={cn(
+                "size-8 rounded-md shadow-sm transition-all",
+                isLoading
+                  ? "bg-white text-black hover:bg-white/90"
+                  : "bg-primary text-primary-foreground hover:bg-primary/90",
+                !canSend && "opacity-50"
+              )}
+            >
+              {isLoading ? (
+                <Spinner className="size-4" />
+              ) : canSend ? (
+                <CornerDownLeft className="size-4" />
+              ) : (
+                <X className="size-4" />
+              )}
+            </Button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

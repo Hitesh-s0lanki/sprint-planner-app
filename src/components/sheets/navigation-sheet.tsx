@@ -6,6 +6,7 @@ import { useNavigationSheet } from "@/hooks/use-navigation-sheet";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { Home, Briefcase, Info, Phone } from "lucide-react";
 
 const NavigationSheet = () => {
   const router = useRouter();
@@ -13,10 +14,10 @@ const NavigationSheet = () => {
   const { isOpen, onClose } = useNavigationSheet();
 
   const navItems = [
-    { name: "Home", path: "/" },
-    { name: "Investors", path: "/investors" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
+    { name: "Home", path: "/", icon: Home },
+    { name: "Investors", path: "/investors", icon: Briefcase },
+    { name: "About", path: "/about", icon: Info },
+    { name: "Contact", path: "/contact", icon: Phone },
   ];
 
   const handleNavigation = (path: string) => {
@@ -61,10 +62,11 @@ const NavigationSheet = () => {
                 className={cn(
                   "justify-start text-left h-auto py-4 px-4 text-base hover:text-[#1d1c24] hover:bg-slate-50 transition-all rounded-lg",
                   pathname === item.path &&
-                    "text-[#1d1c24] bg-slate-50 font-medium"
+                    "text-[#1d1c24] bg-slate-50 font-medium",
                 )}
               >
                 <span className="inline-flex items-center gap-2">
+                  <item.icon className="w-5 h-5 text-muted-foreground mr-1" />
                   {item.name}
                 </span>
               </Button>
