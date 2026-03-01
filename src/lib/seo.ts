@@ -116,6 +116,9 @@ export function generateMetadata(config: SEOConfig = {}): Metadata {
       canonical: url,
     },
     metadataBase: new URL(baseUrl),
+    icons: [
+      "logo.svg",
+    ],
   };
 
   return metadata;

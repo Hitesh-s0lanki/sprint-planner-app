@@ -344,7 +344,7 @@ export function IdeasAppShell({ sessionId, projectName }: IdeasAppShellProps) {
   }, [user?.id, showAuthView, activeStep]);
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden col-span-2">
       {/* Show auth view if user needs to authenticate */}
       {showAuthView ? (
         <IdeasAuthView />

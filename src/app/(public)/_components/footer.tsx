@@ -7,6 +7,7 @@ import {
   Facebook,
   Instagram,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -56,23 +57,13 @@ const Footer = () => {
                   </h2>
                 </div>
 
-                <p className="text-sm leading-relaxed text-white">
-                  Simplifying Planning,
-                  <br />
-                  Amplifying Productivity.
-                </p>
-
-                <p className="text-xs text-white">
-                  Turn raw ideas into execution-ready 4-week sprints — with
-                  structure, accountability and investor-ready outputs baked in.
-                </p>
-
                 <div className="mt-1">
-                  <Button className="bg-linear-to-r from-primary to-primary/80 text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-105 hover:from-primary/90 hover:to-primary/70 hover:shadow-primary/30 rounded-full px-6 text-sm font-medium">
+                  <Button variant="link" className="h-9 text-white underline">
                     Start free
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Button>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-start gap-3 text-xs text-white">
+                  <div className="mt-4 flex flex-wrap items-center justify-start gap-3 text-lg text-white">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                       No credit card for first sprint
@@ -129,7 +120,7 @@ const Footer = () => {
               <div className="flex flex-col sm:flex-row items-start sm:items-start sm:justify-end gap-8 sm:gap-12 md:gap-16">
                 {/* Company */}
                 <div className="flex flex-col gap-5">
-                  <h3 className="relative mb-1 inline-block text-base font-bold text-white">
+                  <h3 className="relative mb-1 inline-block text-xs font-bold text-white">
                     Company
                     <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
                   </h3>
@@ -137,7 +128,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="/about"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white"
                       >
                         <span className="relative z-10">About us</span>
                         <span className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
@@ -146,7 +137,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="/careers"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white"
                       >
                         <span className="relative z-10">Careers</span>
                         <span className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
@@ -155,7 +146,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="/pricing"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white"
                       >
                         <span className="relative z-10">Pricing</span>
                         <span className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
@@ -166,7 +157,7 @@ const Footer = () => {
 
                 {/* Talk to us */}
                 <div className="flex flex-col gap-5">
-                  <h3 className="relative mb-1 inline-block text-base font-bold text-white">
+                  <h3 className="relative mb-1 inline-block text-xs font-bold text-white">
                     Talk to us
                     <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
                   </h3>
@@ -174,7 +165,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="mailto:hiteshsolanki4623@gmail.com"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white break-all"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white break-all"
                       >
                         <span className="relative z-10">
                           hiteshsolanki4623@gmail.com
@@ -185,7 +176,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="tel:+919004713782"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white"
                       >
                         <span className="relative z-10">+91 9004713782</span>
                         <span className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
@@ -194,7 +185,7 @@ const Footer = () => {
                     <li>
                       <Link
                         href="/contact"
-                        className="group relative inline-block text-sm text-white transition-all duration-300 hover:text-white"
+                        className="group relative inline-block text-lg text-white transition-all duration-300 hover:text-white"
                       >
                         <span className="relative z-10">Contact us</span>
                         <span className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-primary to-transparent transition-all duration-300 group-hover:w-full" />
@@ -206,7 +197,7 @@ const Footer = () => {
             </div>
 
             {/* Bottom mini-strip */}
-            <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-white md:flex-row">
+            <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-4 text-lg text-white md:flex-row">
               <p>
                 © {new Date().getFullYear()} SprintPlanner. All rights reserved.
               </p>

@@ -5,6 +5,7 @@ import { WhoItsForSection } from "./_components/who-its-for-section";
 import { InvestorReadySection } from "./_components/investor-ready-section";
 import { FaqSection } from "./_components/faq-section";
 import Footer from "./_components/footer";
+import { FadeInSection, PageTransition } from "./_components/page-animations";
 import { generateMetadata as generateSEOMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/seo/structured-data";
 import {
@@ -56,7 +57,7 @@ const faqs = [
 ];
 
 export const metadata = generateSEOMetadata({
-  title: "SprintPlanner – Agile Sprint & Task Planning Software",
+  title: "SprintPlanner - Agile Sprint & Task Planning Software",
   description:
     "SprintPlanner helps teams plan and manage agile sprints with ease. Turn your ideas into executable 4-week ventures. Track tasks, collaborate, and deliver faster. Sign up free!",
   path: "/",
@@ -80,15 +81,29 @@ const HomePage = () => {
       <StructuredData
         data={[generateFAQSchema(faqs), generateSoftwareApplicationSchema()]}
       />
-      <div>
-        <Hero />
-        <ProblemSolutionSection />
-        <SprintFlowSection />
-        <WhoItsForSection />
-        <InvestorReadySection />
-        <FaqSection />
-        <Footer />
-      </div>
+      <PageTransition>
+        <div className="flex flex-col overflow-hidden">
+          <FadeInSection delay={0.1}>
+            <Hero />
+          </FadeInSection>
+          <FadeInSection delay={0.2}>
+            <ProblemSolutionSection />
+          </FadeInSection>
+          <FadeInSection delay={0.2}>
+            <SprintFlowSection />
+          </FadeInSection>
+          <FadeInSection delay={0.2}>
+            <WhoItsForSection />
+          </FadeInSection>
+          <FadeInSection delay={0.2}>
+            <InvestorReadySection />
+          </FadeInSection>
+          <FadeInSection delay={0.2}>
+            <FaqSection />
+          </FadeInSection>
+          <Footer />
+        </div>
+      </PageTransition>
     </>
   );
 };

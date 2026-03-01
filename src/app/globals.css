@@ -55,7 +55,7 @@
   --popover: oklch(0.99 0.01 255);
   --popover-foreground: oklch(0.145 0 0);
 
-  --primary: oklch(0.55 0.09 256);
+  --primary: oklch(0.46 0.21 277);
   --primary-foreground: oklch(0.99 0.01 255);
 
   --secondary: oklch(0.7 0.07 265);
@@ -103,7 +103,7 @@
   --popover: #2a3047;
   --popover-foreground: #f8fbff;
 
-  --primary: #818fc3;
+  --primary: oklch(0.46 0.21 277);
   --primary-foreground: #1a1a1a;
 
   --secondary: #5b68a6;
@@ -266,4 +266,24 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome, Safari and Opera */
+}
+
+@keyframes badge-grad-shift {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+.badge-grad {
+  background-image: linear-gradient(
+    to right,
+    #030712 0%,
+    #433be4 50%,
+    #811ce0 100%
+  );
+  background-size: 200% auto;
+  animation: badge-grad-shift 5s ease infinite;
 }

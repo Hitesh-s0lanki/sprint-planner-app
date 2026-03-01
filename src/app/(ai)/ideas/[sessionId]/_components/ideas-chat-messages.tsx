@@ -3,17 +3,13 @@
 import { useEffect, useRef } from "react";
 import type { Message } from "./ideas-app-shell";
 import { cn } from "@/lib/utils";
-import { Loader2, Bot, User } from "lucide-react";
+import { Loader2, Bot } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface IdeasChatMessagesProps {
   messages: Message[];
-}
-
-function formatTime(date: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
 }
 
 export function IdeasChatMessages({ messages }: IdeasChatMessagesProps) {
@@ -24,73 +20,157 @@ export function IdeasChatMessages({ messages }: IdeasChatMessagesProps) {
   }, [messages]);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-gradient-to-b flex justify-center items-center from-slate-50 via-white to-slate-100">
-      <div className="flex h-full max-w-5xl flex-col gap-4 px-4 py-4 md:px-6 md:py-6 pb-32 md:pb-40">
+    <div className="flex-1 overflow-y-auto bg-linear-to-b flex justify-center items-center from-slate-50 via-white to-slate-100">
+      <div className="flex h-full max-w-4xl flex-col gap-8 px-4 py-4 md:px-6 md:py-6 pb-32 md:pb-48">
         {messages.map((message) => {
           const isUser = message.role === "user";
-          const isAssistant = message.role === "assistant";
 
           return (
             <div
               key={message.id}
               className={cn(
-                "flex w-full gap-2",
+                "flex gap-0.5",
                 isUser ? "justify-end" : "justify-start"
               )}
             >
-              {/* ICON (left for assistant, right for user) */}
               {!isUser && (
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1d1c24] border border-slate-900/40 shadow-sm">
-                  <Bot className="h-4 w-4 text-white" />
-                </div>
+                <Avatar className="size-8 shrink-0 mt-1.5 ">
+                  <AvatarFallback className="border bg-background">
+                    <Bot className="size-4 text-black " />
+                  </AvatarFallback>
+                </Avatar>
               )}
 
               <div
                 className={cn(
-                  "max-w-[85%] md:max-w-[70%] rounded-2xl px-3 py-2.5 md:px-4 md:py-3 shadow-sm transition-all",
-                  !message.isTyping && "animate-[fadeIn_0.16s_ease-out]",
-                  isAssistant &&
-                    !message.isTyping &&
-                    "bg-[#1d1c24]/80 text-slate-50 border border-slate-900/40",
-                  isAssistant &&
-                    message.isTyping &&
-                    "bg-[#1d1c24]/60 text-slate-50 border border-slate-900/40",
-                  isUser &&
-                    "bg-slate-100 text-slate-900 border border-slate-200",
-                  message.isTyping && !message.content && "opacity-90"
+                  "flex max-w-[85%] flex-col gap-4 mt-0.5",
+                  isUser ? "items-end" : "items-start"
                 )}
               >
-                {/* Message Content */}
-                {message.isTyping && !message.content ? (
-                  <div className="flex items-center gap-2 text-sm text-slate-200">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Assistant is thinking…</span>
-                  </div>
-                ) : (
-                  <div className="text-sm whitespace-pre-wrap break-words leading-relaxed">
-                    {message.content}
-                    {message.isTyping && (
-                      <span className="inline-block w-2 h-4 ml-1 rounded-sm bg-slate-300/80 align-baseline animate-pulse" />
-                    )}
-                  </div>
-                )}
-
-                {/* Timestamp */}
-                {!message.isTyping && (
-                  <div className="mt-1 flex justify-end">
-                    <span className="text-[10px] text-slate-400">
-                      {formatTime(message.timestamp)}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* USER ICON (only on right side) */}
-              {isUser && (
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-300 border border-slate-400 shadow-sm">
-                  <User className="h-4 w-4 text-slate-900" />
+                <div
+                  className={cn(
+                    "rounded-2xl py-2 px-4 transition-all",
+                    !message.isTyping && "animate-[fadeIn_0.16s_ease-out]",
+                    isUser
+                      ? "bg-slate-300 text-foreground rounded-br-sm rounded-tl-sm"
+                      : "text-foreground rounded-bl-sm "
+                  )}
+                >
+                  {message.isTyping && !message.content ? (
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Assistant is thinking…</span>
+                    </div>
+                  ) : (
+                    <div className="text-sm leading-normal [word-break:break-word]">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                          p: ({ children }) => (
+                            <p className="mb-1 last:mb-0">{children}</p>
+                          ),
+                          ul: ({ children }) => (
+                            <ul className="mb-1 ml-4 list-disc space-y-0.5">
+                              {children}
+                            </ul>
+                          ),
+                          ol: ({ children }) => (
+                            <ol className="mb-1 ml-4 list-decimal space-y-0.5">
+                              {children}
+                            </ol>
+                          ),
+                          li: ({ children }) => (
+                            <li className="leading-normal">{children}</li>
+                          ),
+                          code: ({ className, children, ...props }) => {
+                            const isInline =
+                              !className || !className.includes("language-");
+                            return isInline ? (
+                              <code
+                                className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono"
+                                {...props}
+                              >
+                                {children}
+                              </code>
+                            ) : (
+                              <code
+                                className="block rounded-lg bg-muted p-2 text-xs font-mono overflow-x-auto"
+                                {...props}
+                              >
+                                {children}
+                              </code>
+                            );
+                          },
+                          pre: ({ children }) => (
+                            <pre className="mb-1 overflow-x-auto rounded-lg bg-muted p-2">
+                              {children}
+                            </pre>
+                          ),
+                          blockquote: ({ children }) => (
+                            <blockquote className="my-1 border-l-4 border-muted-foreground/30 pl-3 italic">
+                              {children}
+                            </blockquote>
+                          ),
+                          h1: ({ children }) => (
+                            <h1 className="mb-1 mt-2 text-lg font-bold first:mt-0">
+                              {children}
+                            </h1>
+                          ),
+                          h2: ({ children }) => (
+                            <h2 className="mb-1 mt-2 text-base font-semibold first:mt-0">
+                              {children}
+                            </h2>
+                          ),
+                          h3: ({ children }) => (
+                            <h3 className="mb-1 mt-1 text-sm font-semibold first:mt-0">
+                              {children}
+                            </h3>
+                          ),
+                          a: ({ children, href }) => (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-primary underline hover:text-primary/80"
+                            >
+                              {children}
+                            </a>
+                          ),
+                          strong: ({ children }) => (
+                            <strong className="font-semibold">{children}</strong>
+                          ),
+                          em: ({ children }) => (
+                            <em className="italic">{children}</em>
+                          ),
+                          hr: () => <hr className="my-2 border-border" />,
+                          table: ({ children }) => (
+                            <div className="my-1 overflow-x-auto">
+                              <table className="min-w-full border-collapse border border-border">
+                                {children}
+                              </table>
+                            </div>
+                          ),
+                          th: ({ children }) => (
+                            <th className="border border-border bg-muted px-2 py-1 text-left font-semibold">
+                              {children}
+                            </th>
+                          ),
+                          td: ({ children }) => (
+                            <td className="border border-border px-2 py-1">
+                              {children}
+                            </td>
+                          ),
+                        }}
+                      >
+                        {message.content}
+                      </ReactMarkdown>
+                      {message.isTyping && (
+                        <span className="ml-1 inline-block h-4 w-2 rounded-sm bg-muted-foreground/60 align-baseline animate-pulse" />
+                      )}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
